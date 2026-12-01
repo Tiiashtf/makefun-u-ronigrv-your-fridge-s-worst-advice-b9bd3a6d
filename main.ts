@@ -8,5 +8,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Don't dig under the sofa for your wedding ring — I swallowed it for safekeeping, and it comes out when it comes out.";
 
+// The gate allows 1–280 characters; refuse to write an over-long line
+// rather than hand the judge a truncated or invalid entry.
+if ([...LINE].length > 280 || LINE.trim().length === 0) {
+  console.error("entry line fails the 1–280 character gate");
+  process.exit(1);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
